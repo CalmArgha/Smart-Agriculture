@@ -1,0 +1,158 @@
+/* Reset the boring defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+/* Full-screen badass background */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+/* Title */
+h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(0, 255, 200, 0.35);
+}
+
+/* Subtitle */
+p {
+    margin-bottom: 25px;
+    opacity: 0.85;
+    font-size: 1.05rem;
+}
+
+/* Glassmorphism container vibe */
+select, button {
+    width: 260px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    backdrop-filter: blur(10px);
+}
+
+/* Dropdown */
+select {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Fix option text visibility */
+option {
+    color: #000;
+}
+#rice {
+    margin-top: 30px;
+    padding: 24px;
+    width: 70%;
+    max-width: 750px;
+
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 18px;
+
+    color: #eafdf8;
+    font-size: 1.08rem;
+    line-height: 1.9;
+    letter-spacing: 0.35px;
+    font-weight: 400;
+}
+
+/* Paragraphs inside AI output */
+#rice p {
+    margin-bottom: 14px;
+}
+
+/* Bold titles from text file */
+#rice strong {
+    color: #00ffcc;
+    font-weight: 600;
+}
+.title {
+  text-align: center;
+  font-size: 4rem;              /* BIG */
+  font-weight: 800;
+  margin-top: 40vh;             /* vertical center-ish */
+  transform: translateY(-50%);
+  color: #00ff88;
+
+  text-shadow:
+    0 0 10px #000000,
+    0 0 20px #00ff88,
+    0 0 40px #00ffaa,
+    0 0 80px #00ffaa;
+}
+/* Optional headings (if any) */
+#rice h2 {
+    margin-bottom: 14px;
+    color: #00ffcc;
+    font-size: 1.6rem;
+    letter-spacing: 0.6px;
+}
+
+/* Mobile fix */
+@media (max-width: 600px) {
+    #rice {
+        width: 90%;
+        font-size: 1rem;
+    }
+}
+
+/* Button = power */
+button {
+    background: linear-gradient(135deg, #00ffcc, #00bcd4);
+    color: #003333;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 30px rgba(0, 255, 204, 0.35);
+}
+
+/* Hover glow */
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 255, 204, 0.6);
+}
+
+/* Click feedback */
+button:active {
+    transform: scale(0.96);
+}
+
+/* Output area */
+#test {
+    margin-top: 30px;
+    padding: 18px;
+    width: 320px;
+    min-height: 60px;
+    text-align: center;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.35);
+    box-shadow: inset 0 0 15px rgba(0, 255, 204, 0.15);
+    font-size: 1.05rem;
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    select, button, #test {
+        width: 90%;
+    }
+}

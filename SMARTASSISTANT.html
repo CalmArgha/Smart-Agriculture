@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Agriculture Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#2e7d32;
+  --light:#f1f8e9;
+  --card:#ffffff;
+  --btn-gradient: linear-gradient(135deg, #43a047, #66bb6a);
+  --btn-hover-gradient: linear-gradient(135deg, #66bb6a, #81c784);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+
+body{
+  background:linear-gradient(135deg,#e8f5e9,#ffffff);
+  min-height:100vh;
+}
+
+/* Navbar */
+nav{
+  background:var(--green);
+  color:white;
+  padding:18px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+nav h2{
+  font-weight:700;
+  font-size:24px;
+  background: linear-gradient(45deg, #a5d6a7, #1b5e20);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav span{
+  font-weight:500;
+  opacity:0.9;
+}
+
+/* Layout */
+.container{
+  padding:25px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* Dashboard */
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+.stat{
+  background:var(--card);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.18);
+}
+
+.stat h3{
+  color:var(--green);
+  font-size:20px;
+  font-weight:600;
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 16px;
+  border-radius:25px;
+  font-size:13px;
+  background:#c8e6c9;
+  margin-top:10px;
+  font-weight:500;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* Cards */
+.card{
+  background:var(--card);
+  margin-top:30px;
+  padding:30px;
+  border-radius:22px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card h3{
+  font-weight:700;
+  font-size:22px;
+  color:var(--green);
+  margin-bottom:15px;
+  letter-spacing:1px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Crop Grid */
+.crop-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:18px;
+  margin-top:15px;
+}
+
+.crop{
+  background:var(--light);
+  padding:18px;
+  border-radius:18px;
+  text-align:center;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  font-weight:500;
+  font-size:16px;
+}
+
+.crop:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+  background:#dcedc8;
+}
+
+.crop img{
+  width:55px;
+  margin-bottom:8px;
+  border-radius:8px;
+}
+
+/* Crop details */
+.steps li{
+  margin:10px 0;
+  line-height:1.6;
+  font-weight:500;
+}
+
+/* Reminder */
+.reminder input{
+  width:72%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+.reminder button{
+  padding:14px 22px;
+  margin-left:10px;
+  border:none;
+  border-radius:12px;
+  background: var(--btn-gradient);
+  color:white;
+  font-weight:600;
+  font-size:16px;
+  cursor:pointer;
+  transition: 0.3s;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+.reminder button:hover{
+  background: var(--btn-hover-gradient);
+  transform: translateY(-3px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Reminder List */
+#reminderList{
+  margin-top:20px;
+  list-style:none;
+  padding-left:0;
+}
+
+#reminderList li{
+  background:#f1f8e9;
+  margin-bottom:10px;
+  padding:12px 18px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.08);
+  font-weight:500;
+}
+
+#reminderList li button{
+  background:red;
+  color:white;
+  border:none;
+  border-radius:8px;
+  padding:4px 10px;
+  cursor:pointer;
+  font-size:12px;
+}
+  
+/* Footer */
+footer{
+  text-align:center;
+  margin-top:50px;
+  color:#555;
+  font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>🌾 Smart Agriculture Assistant</h2>
+  <span>Advanced Dashboard</span>
+</nav>
+
+<div class="container">
+
+  <!-- Dashboard Stats -->
+  <div class="dashboard">
+    <div class="stat">
+      <h3>🌦 Weather</h3>
+      <p>18°C • Cold and Misty</p>
+      <span class="badge">Ideal Conditions</span>
+    </div>
+    <div class="stat">
+      <h3>🌱 Active Crop</h3>
+      <p id="activeCrop">None</p>
+      <span class="badge">Choose a crop</span>
+    </div>
+    <div class="stat">
+      <h3>⏰ Reminders</h3>
+      <p>Daily Tasks</p>
+      <span class="badge">On Track</span>
+    </div>
+  </div>
+
+  <!-- Crop Selection -->
+  <div class="card">
+    <h3>Select Crop</h3>
+    <div class="crop-grid">
+
+      <div class="crop" onclick="showCrop('Wheat')">
+        
+        <p>🌾 Wheat</p>
+      </div>
+      <div class="crop" onclick="showCrop('Rice')">
+  
+        <p>🌱 Rice</p>
+      </div>
+      <div class="crop" onclick="showCrop('Tomato')">
+        
+        <p>🍅 Tomato</p>
+      </div>
+      <div class="crop" onclick="showCrop('Corn')">
+        
+        <p>🌽 Corn</p>
+      </div>
+      <div class="crop" onclick="showCrop('Potato')">
+        
+        <p>🥔 Potato</p>
+      </div>
+      <div class="crop" onclick="showCrop('Cotton')">
+        <p>🌿 Cotton</p>
+      </div>
+      <div class="crop" onclick="showCrop('Sugarcane')">
+        <p>🎋 Sugarcane</p>
+      </div>
+      <div class="crop" onclick="showCrop('Chili')">
+        <p>🌶 Chili</p>
+      </div>
+      <div class="crop" onclick="showCrop('Banana')">
+        <p>🍌 Banana</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Crop Care -->
+  <div class="card" id="details">
+    <h3>Crop Care Steps</h3>
+    <p>Select a crop to view detailed guidance.</p>
+  </div>
+
+  <!-- Reminder -->
+  <div class="card reminder">
+    <h3>⏰ Add Reminder</h3><br>
+    <input id="reminderInput" placeholder="e.g. Fertilize potato crop">
+    <button onclick="addReminder()">Add</button>
+
+    <ul id="reminderList"></ul>
+  </div>
+
+</div>
+
+<footer>
+  <p>Smart Farming • Easy • Efficient 🌱</p>
+</footer>
+
+<script>
+function showCrop(crop){
+  document.getElementById("activeCrop").innerText = crop;
+
+  const data={
+    Wheat:["Water every 7–10 days","Apply nitrogen fertilizer after 20 days","Protect from pests and weeds","Harvest after 120–130 days"],
+    Rice:["Maintain standing water in field","Apply fertilizer after 15 days","Control pests regularly","Harvest after 100–120 days"],
+    Tomato:["Water every 2–3 days","Use organic compost monthly","Support plants with stakes","Harvest in 60–90 days"],
+    Corn:["Moderate but regular watering","Fertilize after 25 days","Ensure full sunlight","Harvest after 90–100 days"],
+    Potato:["Water lightly but regularly","Earth up soil during growth","Apply fertilizer after 30 days","Harvest after 90–110 days"],
+    Cotton:["Requires warm climate","Irrigate every 10 days","Pest control is essential","Harvest after 150–180 days"],
+    Sugarcane:["Requires heavy irrigation","Apply fertilizer every 30 days","Weed control is important","Harvest after 10–12 months"],
+    Chili:["Water every 3–4 days","Use organic fertilizer","Protect from pests","Harvest after 90–120 days"],
+    Banana:["Requires regular watering","Apply organic manure","Remove dry leaves","Harvest after 9–12 months"]
+  };
+
+  let steps=data[crop].map(step=>`<li>${step}</li>`).join("");
+  document.getElementById("details").innerHTML=
+    `<h3>${crop} Care Guide</h3><ul class="steps">${steps}</ul>`;
+}
+
+// Add reminder function
+function addReminder(){
+  const input = document.getElementById("reminderInput");
+  const text = input.value.trim();
+  if(text==="") return;
+
+  const li = document.createElement("li");
+  li.innerHTML = `${text} <button onclick="removeReminder(this)">Done</button>`;
+  document.getElementById("reminderList").appendChild(li);
+  input.value="";
+}
+
+// Remove reminder
+function removeReminder(btn){
+  btn.parentElement.remove();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* Reset the boring defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+/* Full-screen badass background */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+.members {
+  position: fixed;
+  top: 25%;
+  right: 45px;
+
+  transform: translateY(-50%);
+
+  text-align: right;
+  color: #dfeeee;
+
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.members-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 0.7px;
+}
+
+.members ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.members li {
+  margin: 4px 0;
+}
+
+.logo-box {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+
+  width: 150px;
+  height: 150px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6))
+          drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+}
+
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  color: #7fffd4; /* soft aqua / mint */
+
+  text-shadow:
+    0 0 4px rgba(127, 255, 212, 0.6),
+    0 0 10px rgba(127, 255, 212, 0.4);
+
+  opacity: 0.9;
+}
+/* Title */
+h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(0, 255, 200, 0.35);
+}
+
+/* Subtitle */
+p {
+    margin-bottom: 25px;
+    opacity: 0.85;
+    font-size: 1.05rem;
+}
+
+/* Glassmorphism container vibe */
+select, button {
+    width: 260px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    backdrop-filter: blur(10px);
+}
+
+/* Dropdown */
+select {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Fix option text visibility */
+option {
+    color: #000;
+}
+
+/* Button = power */
+button {
+    background: linear-gradient(135deg, #00ffcc, #00bcd4);
+    color: #003333;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 30px rgba(0, 255, 204, 0.35);
+}
+
+/* Hover glow */
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 255, 204, 0.6);
+}
+
+/* Click feedback */
+button:active {
+    transform: scale(0.96);
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    select, button, #test {
+        width: 90%;
+    }
+}
